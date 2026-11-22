@@ -1,16 +1,25 @@
 {
-  "version": "1.0.4",
-  "date": "2026-11-15",
-  "size": 241646439,
-  "sha256": "a4379774c9d6ca5e46bb7a9ff2d4f0edf8b6601da6fe3c400ed82042a63846fc",
-  "url": "https://github.com/Krozix1012/HuiClient-releases/releases/download/v1.0.4/HuiClient-Setup-1.0.4.exe",
-  "app": {
-    "url": "https://github.com/Krozix1012/HuiClient-releases/releases/download/v1.0.4/HuiClient-app-1.0.4.asar",
-    "size": 1356693,
-    "electron": "33.2.1",
-    "sha256": "d8deed12b62dbfeeec7440df5515f300a29a8eb0cc0639767e1bb8a86ea1b393"
-  },
+  "version": "1.0.5",
+  "date": "2026-11-22",
+  "size": 281914621,
+  "sha256": "8ddc69f56581fe9c7073096df5e692a019000c90f92276ebf7d5f4a5fdf63507",
+  "url": "https://github.com/Krozix1012/HuiClient-releases/releases/download/v1.0.5/HuiClient-Setup-1.0.5.exe",
   "changelog": [
+    {
+      "version": "1.0.5",
+      "date": "2026-11-22",
+      "title": "Huisternal, the in-game overlay",
+      "sections": [
+        [
+          "New",
+          [
+            "Huisternal: an overlay with a HUD, a media player and your session, drawn on top of Roblox without touching the game. It comes with HuiClient.",
+            "Attach or detach Huisternal from the tray, for each Roblox window. With several windows open, pick which one.",
+            "Settings > Huisternal: turn it off, attach it to every Roblox window automatically, and show HuiClient's pop-ups inside the game while it's attached."
+          ]
+        ]
+      ]
+    },
     {
       "version": "1.0.4",
       "date": "2026-11-15",
