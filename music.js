@@ -4,7 +4,7 @@
 (() => {
   const btn = document.getElementById('music'), song = document.getElementById('song');
   if (!btn || !song) return;
-  const VOLUME = 0.12; // the song is mastered loud; this keeps it well behind the page
+  const VOLUME = 0.06; // the song is mastered loud; this keeps it well behind the page
   let muted = false, playing = false, fading = 0;
 
   // volume fades on a timer, not animation frames, so they still finish in a background tab
