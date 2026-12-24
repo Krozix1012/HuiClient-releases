@@ -6,6 +6,14 @@
 <title>HuiClient</title>
 <meta name="description" content="A Roblox launcher for Windows. Play, find your friends and switch accounts from one dark, quiet window.">
 <meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HuiClient">
+<meta property="og:description" content="A Roblox launcher for Windows. Play, find your friends and switch accounts from one dark, quiet window.">
+<meta property="og:url" content="https://krozix1012.github.io/HuiClient-releases/">
+<meta property="og:image" content="https://krozix1012.github.io/HuiClient-releases/home.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
 <script>
 // The opening starts black from the very first frame (the logo flies in later); skipped when motion is turned down.
@@ -69,17 +77,6 @@ html.opening h1 .ch, html.opening .hero > * { animation-play-state: paused; }
 .stage.flying { position: fixed; inset: auto; z-index: 95; }
 .stage.waiting { opacity: 0; }
 
-/* the enter screen: the click everyone makes to get in is what lets the browser start the music */
-.enter { display: none; }
-.js .enter { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 22px; width: 100%; padding: 0; border: 0; background: #000; color: var(--muted); font: 500 15px Rubik, "Segoe UI", sans-serif; letter-spacing: .01em; cursor: pointer; transition: opacity .8s ease, visibility 0s .8s; }
-.enter:focus-visible { outline: none; }
-.enter:focus-visible span { color: #fff; }
-.enter svg { width: 64px; height: 64px; fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; opacity: .55; animation: pulse 2.6s ease-in-out infinite; transition: transform .6s var(--glide), opacity .6s; }
-.enter:hover svg { opacity: .9; transform: scale(1.06); }
-.enter span { transition: color .4s; }
-.enter:hover span { color: #fff; }
-@keyframes pulse { 50% { opacity: .9; filter: drop-shadow(0 0 16px #ffffff66); } }
-.js.entered .enter { opacity: 0; visibility: hidden; pointer-events: none; }
 .stage.landing { transition: left 1.3s var(--glide), top 1.3s var(--glide), width 1.3s var(--glide), height 1.3s var(--glide); }
 
 /* 1. the hero fills the screen */
@@ -116,7 +113,7 @@ h1 .ch { display: inline-block; animation: letter 1s var(--ease) both; animation
 @keyframes drip { to { top: 100%; } }
 
 /* 2. a statement that lights up word by word while it stays pinned */
-.statement { height: 260vh; }
+.statement { height: 160vh; }
 .statement-in { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; }
 .statement p { max-width: 20ch; font-family: Unbounded, Rubik, sans-serif; font-size: clamp(28px, 5.2vw, 64px); font-weight: 750; letter-spacing: -.03em; line-height: 1.1; text-align: center; }
 .statement .w { opacity: .14; transition: opacity .45s ease, text-shadow .45s ease; }
@@ -196,7 +193,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--m
 @keyframes breathe { from { opacity: .45; transform: scale(1); } to { opacity: 0; transform: scale(1.45); } }
 
 @media (max-width: 760px) {
-  .statement { height: 220vh; }
+  .statement { height: 150vh; }
   .tour-head { display: block; }
   .tour-head p { margin-top: 6px; font-size: 14px; }
   .shot { padding: 6px; border-radius: 16px; width: 100%; }
@@ -206,16 +203,12 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--m
 }
 @media (prefers-reduced-motion: reduce) {
   .mark .full { animation: none; clip-path: none; }
-  h1 .ch, .hero > *, .scroll-hint i::after, .music::before, .enter svg { animation: none !important; }
+  h1 .ch, .hero > *, .scroll-hint i::after, .music::before { animation: none !important; }
   .tour-pill, .shot, .get, .does b { transition: none; }
 }
 </style>
 </head>
 <body>
-<button class="enter" id="enter" type="button" autofocus>
-  <svg viewBox="-4 -4 108 108" aria-hidden="true"><path d="M26 0H36V24a8 8 0 0 0 8 8H56a8 8 0 0 0 8-8V0H74a26 26 0 0 1 26 26V74a26 26 0 0 1-26 26H64V76a8 8 0 0 0-8-8H44a8 8 0 0 0-8 8V100H26A26 26 0 0 1 0 74V26A26 26 0 0 1 26 0Z"/></svg>
-  <span>Click anywhere to enter</span>
-</button>
 <div class="sky" aria-hidden="true"><canvas id="sky"></canvas></div>
 
 <header class="site-head">
@@ -286,8 +279,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--m
           <li class="reveal"><b>Servers</b><span>Look through a game's servers, pick the one you join, and rejoin old ones.</span></li>
           <li class="reveal"><b>Saved avatars</b><span>Browse the avatars a player saved in 3D, with every item and its price.</span></li>
           <li class="reveal"><b>Playtime</b><span>How long you played today, this week, and in each game.</span></li>
-          <li class="reveal"><b>Roblox versions</b><span>HuiClient installs Roblox and Studio itself, and can repair them or roll back.</span></li>
-          <li class="reveal"><b>Downgrade</b><span>Switch Roblox to any version saved since November 2026, with the time Roblox released it. Update again whenever you want.</span></li>
+          <li class="reveal"><b>Roblox versions</b><span>HuiClient installs Roblox and Studio itself and can repair them. Switch to any version saved since November 2026, with the time Roblox released it, and update again whenever you want.</span></li>
           <li class="reveal"><b>FastFlags and mods</b><span>Change Roblox's hidden settings, and use your own cursor, sounds and fonts.</span></li>
         </ul>
       </div>
@@ -338,7 +330,7 @@ footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--m
 <button class="music" id="music" type="button" aria-pressed="true" aria-label="Mute the music">
   <img src="pfp.jpg" width="64" height="64" alt="">
 </button>
-<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<audio id="song" src="song.mp3" loop preload="none"></audio>
 <script src="music.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="sky.js"></script>
