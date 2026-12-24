@@ -36,18 +36,20 @@
   }
 
   btn.addEventListener('click', () => {
+    if (!muted && !playing) { play(); return; } // not started yet: the first press starts it, not mutes it
     muted = !muted;
     show();
     if (muted) quiet(); else play();
   });
 
-  // starts with the first click or key anywhere (the picture's own click toggles instead)
+  // Starts with the first click or key anywhere. Nothing is downloaded before that. Keeps listening until
+  // the song is really playing, since some presses (a touch scroll, Tab) don't let a browser start sound.
+  const EVENTS = ['click', 'keydown'];
   const firstTouch = (e) => {
-    for (const ev of ['pointerdown', 'keydown']) removeEventListener(ev, firstTouch, true);
+    if (playing) { for (const ev of EVENTS) removeEventListener(ev, firstTouch, true); return; }
     if (!btn.contains(e.target)) play();
   };
-  for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, firstTouch, true);
-  play();
+  for (const ev of EVENTS) addEventListener(ev, firstTouch, true);
 
   // keeps playing when you switch to another browser tab; only the picture stops it
   show();
